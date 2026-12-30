@@ -1,6 +1,9 @@
 # sky-land
 
-The fine level of the land's tiles for the page of https://github.com/sf624/sky.
+The fine colour and elevation grids used by [Sky](https://github.com/sf624/sky).
+Each published folder is immutable. A new build gets a new folder.
+
+## Ground colour and water
 
 - Level 2 of the tiles: about 0.46 km a texel.
 - 1831 tiles of 1112 x 1112 texels, as WebP at quality 90.
@@ -8,11 +11,44 @@ The fine level of the land's tiles for the page of https://github.com/sf624/sky.
 - Made with `tools/make-land-tiles.py` of that repository.
 - A tile is at `v1/2/X_Y.webp`. `v1/tiles.json` is the index, for reference.
 
-`v1/` is never changed once published. A new build gets a new folder.
+## Surface elevation
 
-## Sources and terms
+The 570 lossless WebP tiles in `relief-v1/4/` cover the world at
+30 arc seconds per sample. A tile spans 9° by 9°. Its 1080 by 1080 cells
+have a border of 16 samples on each side. The first tile starts at
+180° W, 90° N. In `X_Y.webp`, X increases eastwards and Y southwards.
+Both start at zero. Missing tiles have zero height throughout their
+padded area.
 
-The tiles are derived from the sources below. Reuse them under those terms: the land share in the alpha channel contains modified Copernicus Service information (CC BY 4.0), so keep that notice and the credits when you pass the tiles on.
+Decode each grey value with the sRGB transfer function and multiply
+the linear result by 9,000 to get metres. Interpolate the heights
+after decoding. The matching index is the second entry of `relief`
+in Sky's `land/tiles.json`. The generator is `tools/make-relief.py` in
+the same project. Its `--base` for this release is
+`https://sf624.github.io/sky-land/relief-v1/`.
+
+### Elevation source and terms
+
+NOAA National Centers for Environmental Information. 2022. ETOPO 2022 15
+Arc-Second Global Relief Model. NOAA National Centers for Environmental
+Information. <https://doi.org/10.25921/fd45-gt74>. Accessed 2026-12-31.
+
+MacFerrin, M., Amante, C., Carignan, K., Love, M., and Lim, E. (2025).
+The Earth Topography 2022 (ETOPO 2022) global DEM dataset. Earth System
+Science Data, 17, 1835–1849. <https://doi.org/10.5194/essd-17-1835-2025>.
+
+Sky uses the [30 arc-second Ice Surface GeoTIFF](https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/30s/30s_surface_elev_gtif/ETOPO_2022_v1_30s_N90W180_surface.tif)
+that NOAA derived from the 15 arc-second grid. Sky clips negative heights
+to zero, averages cells for the coarse grid and quantizes both grids to
+eight bits. The [NOAA metadata](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem%3Aetopo_2022)
+dedicates NOAA's rights worldwide under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+For visualization only. Do not use for navigation.
+
+## Colour sources and terms
+
+The colour tiles in `v1/2/` are derived from the sources below. Their
+alpha channel contains modified Copernicus Service information (CC BY 4.0).
+Keep that notice and the credits when redistributing the colour tiles.
 
 #### Blue Marble: Next Generation
 
