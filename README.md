@@ -73,6 +73,41 @@ Rebuild with Sky's `tools/make-cover.py` and
 same [CC BY 4.0 map](https://doi.org/10.5281/zenodo.3518036) as the
 alpha channel of the colour tiles. See the Copernicus credit below.
 
+## Water in and around Japan
+
+The 2,096 lossless WebP tiles in `water-v1/6/` describe water and
+land at 1/12000° intervals. At 35° N a sample spans about 7.6 m from
+west to east and 9.2 m from north to south. Coverage is limited to
+parts of 22 source sheets. Some islands and small waterways are missing.
+The map describes persistent water in 2021. It cannot follow the tide
+or distinguish every bridge, shadow or recent change to a harbour.
+
+- The origin and directions match level 5. Tile `X_Y.webp` begins
+  at longitude `X/6 - 180` and latitude `90 - Y/6`. It has 2,000
+  cells per side plus a border of 24 cells on each edge. Adjacent
+  sheets supply the border where available.
+- Read the 2,048 × 2,048 images as data. Red is 255 for permanent
+  water (class 80), green is 255 for any classified cell. All other
+  channels and values are zero. After filtering, divide red by green
+  where green is positive. This keeps missing samples out of the mean.
+- Only tiles containing both water and land are present, including
+  their borders. With no tile or no classification, use the coarser map.
+
+Sky's `tools/make-water.py` extracts these two masks from the Map layer
+of the [source GeoTIFFs](https://registry.opendata.aws/esa-worldcover-vito/).
+Its `tools/worldcover-2021.sha256` lists the inputs. Rebuild with
+`--base https://sf624.github.io/sky-land/water-v1/`. The `water` entry
+of Sky's `land/tiles.json` lists the output tiles.
+
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+
+Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W.,
+Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M.,
+Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F.,
+Arino, O., 2022. [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Source and terms](https://esa-worldcover.org/en/data-access).
+
 ## Colour and land cover sources and terms
 
 The colour tiles in `v1/2/` are derived from the sources below. Their
